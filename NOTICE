@@ -1,0 +1,10 @@
+The method of this pack follows the First Principles Framework (FPF) by Anatoly Levenchuk, https://github.com/ailev/FPF.
+
+Its skills were written after studying two implementations of FPF:
+- the fpf plugin of NeoLabHQ/context-engineering-kit, https://github.com/NeoLabHQ/context-engineering-kit
+- m0n0x41d/haft, https://github.com/m0n0x41d/haft
+
+The other flows were written after studying:
+- ce-ideate, ce-bakeoff and ce-optimize of compound-engineering-plugin, https://github.com/EveryInc/compound-engineering-plugin
+- evaluate-existing-solutions of citypaul/.dotfiles, https://github.com/citypaul/.dotfiles
+- read-arxiv-paper of research-engineering-skills, https://github.com/0x0f0f0f/research-engineering-skills

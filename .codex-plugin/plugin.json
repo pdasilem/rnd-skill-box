@@ -1,0 +1,29 @@
+{
+  "name": "rndsb",
+  "version": "0.1.0",
+  "description": "R&D skill box: from a question to an evidence-backed decision, with hypotheses, evidence and decisions kept as dated records.",
+  "author": {
+    "name": "pdasilem",
+    "url": "https://github.com/pdasilem"
+  },
+  "homepage": "https://github.com/pdasilem/rnd-skill-box",
+  "repository": "https://github.com/pdasilem/rnd-skill-box",
+  "license": "MIT",
+  "keywords": [
+    "rnd",
+    "research",
+    "skills",
+    "hypothesis",
+    "evidence",
+    "decision"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "RnD Skill Box",
+    "shortDescription": "Hypotheses, evidence, decisions",
+    "longDescription": "R&D skill box: from a question to an evidence-backed decision, with hypotheses, evidence and decisions kept as dated records.",
+    "developerName": "pdasilem",
+    "category": "Developer Tools",
+    "capabilities": []
+  }
+}

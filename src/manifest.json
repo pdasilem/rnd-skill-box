@@ -1,0 +1,201 @@
+{
+  "version": "0.1.0",
+  "sources": {
+    "fpf": {
+      "repo": "https://github.com/pdasilem/context-engineering-kit.git",
+      "ref": "master",
+      "sha": "65cedb2710201276ff0422ca2c8ba3ad4232225c",
+      "env": "RNDSB_SRC_FPF"
+    },
+    "ce": {
+      "repo": "https://github.com/pdasilem/compound-engineering-plugin.git",
+      "ref": "main",
+      "sha": "b36a974c487bce058a2374a25a19958b21971777",
+      "env": "RNDSB_SRC_CE"
+    },
+    "citypaul": {
+      "repo": "https://github.com/pdasilem/.dotfiles.git",
+      "ref": "main",
+      "sha": "67d1b74409be1023016e2e6bc8731a33ce0ed4a9",
+      "env": "RNDSB_SRC_CITYPAUL"
+    },
+    "papers": {
+      "repo": "https://github.com/pdasilem/research-engineering-skills.git",
+      "ref": "main",
+      "sha": "06e4bd0312385f4d09d731ffb11a4b672eb2629c",
+      "env": "RNDSB_SRC_PAPERS"
+    }
+  },
+  "skills": [
+    {
+      "name": "rnd-flow",
+      "overlay": true
+    },
+    {
+      "name": "knowledge-store",
+      "overlay": true,
+      "assembledFrom": [
+        {
+          "source": "fpf",
+          "path": "plugins/fpf/tasks/audit-trust.md"
+        },
+        {
+          "source": "fpf",
+          "path": "plugins/fpf/skills/query"
+        }
+      ]
+    },
+    {
+      "name": "frame-problem",
+      "overlay": true,
+      "assembledFrom": [
+        {
+          "source": "fpf",
+          "path": "plugins/fpf/tasks/init-context.md"
+        }
+      ]
+    },
+    {
+      "name": "propose-hypotheses",
+      "overlay": true,
+      "assembledFrom": [
+        {
+          "source": "fpf",
+          "path": "plugins/fpf/tasks/generate-hypotheses.md"
+        },
+        {
+          "source": "fpf",
+          "path": "plugins/fpf/tasks/add-user-hypothesis.md"
+        }
+      ]
+    },
+    {
+      "name": "check-logic",
+      "overlay": true,
+      "assembledFrom": [
+        {
+          "source": "fpf",
+          "path": "plugins/fpf/tasks/verify-logic.md"
+        }
+      ]
+    },
+    {
+      "name": "gather-evidence",
+      "overlay": true,
+      "assembledFrom": [
+        {
+          "source": "fpf",
+          "path": "plugins/fpf/tasks/validate-evidence.md"
+        }
+      ]
+    },
+    {
+      "name": "decide-on-evidence",
+      "overlay": true,
+      "assembledFrom": [
+        {
+          "source": "fpf",
+          "path": "plugins/fpf/tasks/decide.md"
+        }
+      ]
+    },
+    {
+      "name": "flow-rnd-hypothesis",
+      "overlay": true,
+      "assembledFrom": [
+        {
+          "source": "fpf",
+          "path": "plugins/fpf/skills/propose-hypotheses"
+        }
+      ]
+    },
+    {
+      "name": "flow-rnd-revisit",
+      "overlay": true,
+      "assembledFrom": [
+        {
+          "source": "fpf",
+          "path": "plugins/fpf/skills/decay"
+        },
+        {
+          "source": "fpf",
+          "path": "plugins/fpf/skills/actualize"
+        }
+      ]
+    },
+    {
+      "name": "generate-ideas",
+      "overlay": true,
+      "assembledFrom": [
+        {
+          "source": "ce",
+          "path": "skills/ce-ideate"
+        }
+      ]
+    },
+    {
+      "name": "flow-rnd-discover",
+      "overlay": true,
+      "assembledFrom": [
+        {
+          "source": "ce",
+          "path": "skills/ce-ideate"
+        }
+      ]
+    },
+    {
+      "name": "flow-rnd-compare",
+      "overlay": true,
+      "assembledFrom": [
+        {
+          "source": "ce",
+          "path": "skills/ce-bakeoff"
+        }
+      ]
+    },
+    {
+      "name": "flow-rnd-scout",
+      "overlay": true,
+      "assembledFrom": [
+        {
+          "source": "citypaul",
+          "path": "claude/.claude/skills/evaluate-existing-solutions"
+        },
+        {
+          "source": "papers",
+          "path": "skills/read-arxiv-paper"
+        }
+      ]
+    },
+    {
+      "name": "flow-rnd-evolve",
+      "overlay": true
+    },
+    {
+      "name": "flow-rnd-select",
+      "overlay": true
+    },
+    {
+      "name": "flow-rnd-experiment",
+      "overlay": true,
+      "assembledFrom": [
+        {
+          "source": "ce",
+          "path": "skills/ce-optimize"
+        }
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "name": "rnd-worker",
+      "overlay": true
+    },
+    {
+      "name": "rnd-author",
+      "overlay": true
+    }
+  ],
+  "rewrites": {},
+  "dropped": []
+}

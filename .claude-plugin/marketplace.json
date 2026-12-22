@@ -1,0 +1,15 @@
+{
+  "name": "rnd-skill-box",
+  "description": "R&D skill box: from a question to an evidence-backed decision, with hypotheses, evidence and decisions kept as dated records.",
+  "owner": {
+    "name": "pdasilem"
+  },
+  "plugins": [
+    {
+      "name": "rndsb",
+      "source": "./",
+      "description": "R&D skill box: from a question to an evidence-backed decision, with hypotheses, evidence and decisions kept as dated records.",
+      "version": "0.1.0"
+    }
+  ]
+}

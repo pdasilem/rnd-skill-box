@@ -1,4 +1,4 @@
-export function formatReport({ version, sources, changes, unshipped, assembled }) {
+export function formatReport({ version, sources, changes, unshipped, assembled, authorDiffs }) {
   const out = ["# Build report", "", "Pack version: " + version, ""];
   out.push("## Sources", "");
   for (const s of sources) out.push("- " + s.key + ": " + s.sha + " (previous build: " + (s.previousSha ?? "none") + ")");
@@ -22,6 +22,13 @@ export function formatReport({ version, sources, changes, unshipped, assembled }
   for (const a of assembled) {
     out.push("### " + a.name, "");
     out.push("```", a.stat, "```", "");
+  }
+  out.push("", "## (d) Differences between the shipped skills and their author's text", "");
+  if (authorDiffs.length === 0) out.push("None.");
+  for (const a of authorDiffs) {
+    out.push("### " + a.name, "");
+    if (a.diff === "") out.push("No differences.", "");
+    else out.push("`````diff", a.diff, "`````", "");
   }
   return out.join("\n") + "\n";
 }

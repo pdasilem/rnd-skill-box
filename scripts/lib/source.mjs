@@ -45,6 +45,55 @@ export function resolveSourceSha(def, env) {
   return clone ? resolveRefInClone(path.resolve(clone), def.ref) : resolveRefRemote(def.repo, def.ref);
 }
 
+function unpack(gitDir, sha, work, paths) {
+  const tarFile = path.join(work, "source.tar");
+  const tree = path.join(work, "tree");
+  fs.mkdirSync(tree);
+  git(gitDir, ["archive", "--format=tar", "-o", tarFile, sha, ...paths]);
+  execFileSync("tar", ["-xf", tarFile, "-C", tree]);
+  fs.rmSync(tarFile);
+  return tree;
+}
+
+export function referenceSource(key, def, env, tmpBase, previousSha) {
+  if (!SHA.test(def.sha ?? "")) {
+    throw new Error("source " + key + " has no pinned sha, run node scripts/pin.mjs");
+  }
+  const reference = { key, sha: def.sha, gitDir: null, tree: null, previousSha: previousSha ?? null, hasPrevious: false };
+  if (!previousSha || previousSha === def.sha) return reference;
+  const clone = env[def.env];
+  const gitDir = clone ? path.resolve(clone) : fs.mkdtempSync(path.join(tmpBase, key + "-git-"));
+  if (!clone) {
+    git(gitDir, ["init", "-q"]);
+    git(gitDir, ["remote", "add", "origin", def.repo]);
+    git(gitDir, ["fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", def.sha]);
+    tryGit(gitDir, ["fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", previousSha]);
+  }
+  const hasPrevious = tryGit(gitDir, ["cat-file", "-e", previousSha + "^{commit}"]) !== null;
+  return { ...reference, gitDir, hasPrevious };
+}
+
+function diffTrees(cwd, from, to) {
+  try {
+    return git(cwd, ["diff", "--no-index", "--no-color", "--irreversible-delete", "-U0", from, to]);
+  } catch (error) {
+    if (error.status === 1) return error.stdout;
+    throw error;
+  }
+}
+
+export function authorDiff({ gitDir, base, sourcePath, builtDir }) {
+  const work = fs.mkdtempSync(path.join(process.env.RNDSB_TMP ?? os.tmpdir(), "rndsb-author-"));
+  try {
+    const tree = unpack(gitDir, base, work, [sourcePath]);
+    fs.renameSync(path.join(tree, sourcePath), path.join(work, "author"));
+    fs.cpSync(builtDir, path.join(work, "pack"), { recursive: true });
+    return diffTrees(work, "author", "pack").trim();
+  } finally {
+    fs.rmSync(work, { recursive: true, force: true });
+  }
+}
+
 export function materializeSource(key, def, env, tmpBase, previousSha) {
   if (!SHA.test(def.sha ?? "")) {
     throw new Error("source " + key + " has no pinned sha, run node scripts/pin.mjs");
@@ -60,15 +109,11 @@ export function materializeSource(key, def, env, tmpBase, previousSha) {
     gitDir = fs.mkdtempSync(path.join(tmpBase, key + "-git-"));
     git(gitDir, ["init", "-q"]);
     git(gitDir, ["fetch", "-q", "--depth", "1", def.repo, def.sha]);
+    if (def.base) git(gitDir, ["fetch", "-q", "--depth", "1", def.repo, def.base]);
     if (previousSha && previousSha !== def.sha) tryGit(gitDir, ["fetch", "-q", "--depth", "1", def.repo, previousSha]);
   }
   const work = fs.mkdtempSync(path.join(tmpBase, key + "-tree-"));
-  const tarFile = path.join(work, "source.tar");
-  const tree = path.join(work, "tree");
-  fs.mkdirSync(tree);
-  git(gitDir, ["archive", "--format=tar", "-o", tarFile, def.sha]);
-  execFileSync("tar", ["-xf", tarFile, "-C", tree]);
-  fs.rmSync(tarFile);
+  const tree = unpack(gitDir, def.sha, work, []);
   const hasPrevious = Boolean(previousSha) && tryGit(gitDir, ["cat-file", "-e", previousSha + "^{commit}"]) !== null;
   return { key, sha: def.sha, gitDir, tree, previousSha: previousSha ?? null, hasPrevious };
 }

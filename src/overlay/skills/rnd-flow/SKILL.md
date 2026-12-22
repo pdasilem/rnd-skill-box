@@ -6,27 +6,32 @@ disable-model-invocation: true
 
 # R&D router
 
-1. Read the question. Pick exactly one flow below and say which and why in one line. When two fit, ask.
-2. Agree the depth as [RUN-RULES.md](RUN-RULES.md) says.
-3. Run the flow by reading `../<name>/SKILL.md`.
+1. An unfinished research on this topic: continue it with `rnd-resume-research` instead of starting anew.
+2. Read the question. When it is unclear what the user wants to end up with, run `rnd-clarify-goal` first.
+3. Pick one flow below and say which and why in one line. When two fit, ask.
+4. Run the flow by reading `../<name>/SKILL.md`, with the rules of [RUN-RULES.md](RUN-RULES.md).
 
 | The user has | Flow | Ends with |
 |---|---|---|
-| a topic and no ideas yet, or only the obvious ones | `flow-rnd-discover` | a ranked list of ideas |
-| an idea, or a question with an uncertain answer | `flow-rnd-hypothesis` | an evidence-backed decision |
-| a clear goal and no developed solution | `flow-rnd-compare` | one approach, chosen from competing ones |
-| a job that something existing may already do | `flow-rnd-scout` | adopt, adapt, combine, build, defer or nothing |
-| someone else's project or article to learn from | `flow-rnd-evolve` | what to take, adapt or reject |
-| a list of known options and no choice | `flow-rnd-select` | the chosen option |
-| something that works and a number to improve | `flow-rnd-experiment` | the best measured variant |
-| past decisions that may be outdated | `flow-rnd-revisit` | each one refreshed, downgraded, waived or reopened |
+| a topic: no ideas yet, only the obvious ones, or a large thing to think through | `flow-rnd-discover` | a developed idea, or an approved scheme for a large topic |
+| one idea, or a question with an uncertain answer | `flow-rnd-hypothesis` | confirmed, refuted or undecided |
+| a clear goal and no developed solution | `flow-rnd-compare` | one developed solution, or undecided |
+| a job that someone may have solved already | `flow-rnd-scout` | adopt, adapt, combine, build, defer or nothing |
+| another project, product or paper to learn from | `flow-rnd-evolve` | take, adapt, already have or reject, per finding |
+| known options and no choice | `flow-rnd-select` | the choice, or an honest tie |
+| something that works, and it is unknown which change helps | `flow-rnd-experiment` | the best measured variant, or proof of no gain |
+| a decision that is due, doubted or touched by a large change | `flow-rnd-revisit` | each decision confirmed, refreshed, downgraded, accepted with risk or reopened |
 
-## Chains
+Every flow works on its own and may be started directly.
 
-One flow ends at its record; the next starts from it and only when the user says so.
+## Between flows
 
-- A new direction: `flow-rnd-discover`, then `flow-rnd-hypothesis` on the chosen ideas.
-- A technology: `flow-rnd-scout`, then `flow-rnd-select` when several finalists remain, then `flow-rnd-experiment` to tune the chosen one.
-- A strong competitor: `flow-rnd-evolve`, then `flow-rnd-hypothesis` on what is worth taking.
+- A developed idea or a decision hangs on an unproven claim: `flow-rnd-hypothesis`, then back to the record that waits for it.
+- A decision has no developed options: `flow-rnd-compare`. Something ready may exist: `flow-rnd-scout`. The options are ready: `flow-rnd-select`.
+- A finding worth taking has an uncertain effect here: `flow-rnd-hypothesis`.
+- A chosen variant can be tuned by measuring: `flow-rnd-experiment`.
 
-Not for this pack: a failure with an unknown cause is `diagnosing-bugs`, and building the chosen option is `to-spec`, both from `sdlcsb`.
+## Outside the pack
+
+- A failure or slowness whose cause a profile or a debugger can find: find the cause and fix it. `flow-rnd-experiment` is for the case when the cause is known or absent and it is unknown which change helps.
+- Building the chosen thing starts from the record, in whatever process the user has.

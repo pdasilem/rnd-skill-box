@@ -1,31 +1,31 @@
 ---
 name: flow-rnd-revisit
-description: "Flow that finds expired or outdated evidence and decisions and refreshes, downgrades or waives them."
+description: "Flow that returns to past decisions that are due, doubted or touched by a change and settles what to do with each."
 disable-model-invocation: true
 ---
 
 # Flow: revisit
 
-Purpose: keep past decisions honest as the code, the tools and the outside world move.
+Use when a date or an event has come, after a large change, or when a past decision is doubted. A new question is `flow-rnd-hypothesis`.
 
-Use on a schedule, after a large change, or when a past decision is questioned. A new question is `flow-rnd-hypothesis`.
-
-Run rules, depth and budget: `../rnd-flow/RUN-RULES.md`.
+Run rules: `../rnd-flow/RUN-RULES.md`. Read them before the first step.
 
 ## Steps
 
-1. Collect through `knowledge-store`: metadata first, then only the `## Carrier` section of live evidence and the `## Reopen when` section of live decisions:
-   - **expired**: evidence, surveys and decisions whose `due` has passed, and those due within 30 days;
-   - **drifted**: evidence whose carrier is `path@commit` and `git diff --quiet <commit> -- <path>` reports a change;
-   - **reopened**: decisions one of whose reopening conditions now holds.
-2. Follow the links from each hit to the decisions that rest on it, and recompute their scores. A hit no live decision rests on is listed last.
-3. Show one table: decision, what went stale, score before and after, proposed action, cost. Gate 1: the user picks an action per row.
-   - **Refresh**: `gather-evidence` for the stale claims only. The new record links to the old one, which becomes `superseded`; the decision gets its new `due`.
-   - **Downgrade**: the decision returns to `proposed`, and a hypothesis under it to `L1`.
-   - **Waive**: status `waived`, with the user's reason and a new `due`, for the evidence and then for the decision.
-   - **Reopen**: `flow-rnd-hypothesis` with the old decision as input.
-4. A refresh that refutes a required claim goes to `decide-on-evidence`. Gate 2: the choice.
+1. Collect through `rnd-knowledge-store`, properties first and bodies only of the hits:
+   - **due**: decisions whose event happened or whose date to look at the result has come, and records with a review condition that now holds;
+   - **changed**: records whose carrier moved: the file, the version, the page or the data they rest on;
+   - **doubted**: what the user named.
+2. Follow the links from each hit to the decisions that rest on it. Age alone does not make a record false, and what could not be checked is not wrong.
+3. For a decision that is due, look where its record says to look: did what was expected happen. Do it by part B of `rnd-record-decision` and write the answer there: worked, did not work, too early, or cannot be measured.
+4. Show one table: decision, what changed or came due, what rests on it, the answer of step 3, the proposed action and its cost. **Stop: the user picks an action per row.**
+   - **Confirm**: it still holds; write what was looked at and the next date or event.
+   - **Refresh**: check again only what became stale, with `rnd-search-sources` or `rnd-plan-checks`.
+   - **Downgrade**: the decision returns to proposed, a hypothesis under it to open, each with a date or an event to look again.
+   - **Accept with risk**: it stays, with the user's reason and the next date or event.
+   - **Reopen**: the old decision becomes the input of the flow that fits: `flow-rnd-hypothesis`, `flow-rnd-select`, `flow-rnd-compare` or `flow-rnd-scout`.
+5. New evidence is recorded by the rules of `rnd-weigh-evidence` and linked to what it replaces. When it goes against the decision, show it with the options. **Stop: the new choice.** Then `rnd-record-decision`, which supersedes only the decision it names and reopens only what rested on it.
 
 ## Done
 
-Every row has an action the user picked, and it is recorded.
+Every row has the action the user picked, recorded, with its next date or event, or not checked with the reason.

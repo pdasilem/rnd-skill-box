@@ -1,33 +1,30 @@
 ---
 name: flow-rnd-select
-description: "Flow that chooses among known options by criteria fixed before anything is scored."
+description: "Flow that chooses among known options by criteria and a rule fixed before anything is scored."
 disable-model-invocation: true
 ---
 
 # Flow: select
 
-Purpose: choose among known options without bending the criteria towards a favourite.
-
 Use when the options are on the table. Options still to be found are `flow-rnd-scout`; options still to be developed are `flow-rnd-compare`.
 
-Run rules, depth and budget: `../rnd-flow/RUN-RULES.md`.
+Run rules: `../rnd-flow/RUN-RULES.md`. Read them before the first step.
 
 ## Steps
 
-1. `knowledge-store`, Recall first.
-2. `frame-problem`, for the choice: what it must achieve, for how long, and how hard it is to undo. Before its gate add the **rules of the choice** to the frame:
-   - the options, with "do nothing" when it is possible;
-   - what each target stands for;
-   - equal conditions: same version date, load, input and effort for every option;
-   - what a missing value means;
-   - how a tie is broken: by default, the option easier to undo.
+1. `rnd-knowledge-store`, search.
+2. `rnd-frame-problem` for the choice: what it must achieve, for how long, how hard it is to undo. Then fix with `rnd-compare-options`, before any score:
+   - the options, with doing nothing when it is possible;
+   - whether they deliver the same result; those that do not are not compared as equals;
+   - the hard conditions and the criteria, each with its measure;
+   - the rule of the choice, what a missing value means, and how a tie is broken.
 
-   Gate 1: the frame with these rules. A later change of the rules is shown to the user and restarts the scoring.
-3. Remove options that break a hard constraint, with the source.
-4. Score one target across all options before the next target, so that no option collects a halo. Values come from `gather-evidence`; a guess is marked as a guess. Keep units: no sum of points across targets.
-5. **Shake it.** Would the answer change with the least certain value at its other end, or with another order of targets? Name what flips it.
-6. `decide-on-evidence`. Gate 2: the choice.
+   **Stop: the criteria and the rule.** A later change is shown to the user and restarts the scoring.
+3. Remove the options that break a hard condition, with the source.
+4. Compare the rest by one measure across all options at a time, under equal conditions. Values come from `rnd-search-sources` or a check; a guess is marked as a guess. A value that decides and is missing is named: offer the check, do not fill it in.
+5. Name what would flip the choice: the least certain value at its other end, another order of criteria, one assumption dropped.
+6. Show the table, the result of the rule and what flips it. An honest tie is said as a tie. **Stop: the choice.** Then `rnd-record-decision`.
 
 ## Done
 
-The decision record holds the rules as fixed at Gate 1, the table, and what would flip the choice.
+The decision record holds the criteria and the rule as fixed before scoring, the table, and what would flip the choice; or it says tie or undecided and names what is missing.

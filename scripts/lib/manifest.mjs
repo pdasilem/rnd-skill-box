@@ -1,6 +1,7 @@
 import fs from "node:fs";
 
 const NAME = /^[a-z0-9][a-z0-9-]*$/;
+const SHA = /^[0-9a-f]{40}$/;
 const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
 export function loadManifest(file) {
@@ -35,6 +36,7 @@ export function validateManifest(manifest) {
       if (typeof def[field] !== "string" || def[field] === "") errors.push("source " + key + ": " + field + " is required");
     }
     if (typeof def.sha !== "string") errors.push("source " + key + ": sha must be a string");
+    if (def.base !== undefined && !SHA.test(def.base)) errors.push("source " + key + ": base must be a full commit sha");
   }
   for (const kind of ["skills", "agents"]) {
     if (!Array.isArray(manifest[kind])) {
@@ -71,4 +73,8 @@ export function usedSourcePaths(entries, sourceKey) {
     for (const part of entry.assembledFrom ?? []) if (part.source === sourceKey) paths.add(part.path);
   }
   return [...paths].sort();
+}
+
+export function isReferenceOnly(entries, sourceKey) {
+  return !entries.some((entry) => entry.from?.source === sourceKey);
 }

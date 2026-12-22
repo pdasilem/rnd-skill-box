@@ -3,11 +3,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isUserInvoked, setName } from "./lib/frontmatter.mjs";
 import { GENERATED_FILES, generateManifests } from "./lib/generate.mjs";
-import { loadManifest, resolveEntries, usedSourcePaths, validateManifest } from "./lib/manifest.mjs";
+import { isReferenceOnly, loadManifest, resolveEntries, usedSourcePaths, validateManifest } from "./lib/manifest.mjs";
 import { ensureOpenaiYaml } from "./lib/openai.mjs";
 import { applyRewrites, fillVersion, scanUnshipped } from "./lib/refs.mjs";
 import { formatReport } from "./lib/report.mjs";
-import { diffStat, makeTmpBase, materializeSource } from "./lib/source.mjs";
+import { authorDiff, diffStat, makeTmpBase, materializeSource, referenceSource } from "./lib/source.mjs";
 import { compareFiles, copyResolved, findSkillDirNames, listFiles, removePaths } from "./lib/tree.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -108,6 +108,20 @@ function collectChanges(manifest, entries, sources) {
   return { changes, assembled };
 }
 
+function collectAuthorDiffs(manifest, skills, sources, outRoot) {
+  return skills
+    .filter((entry) => entry.from && manifest.sources[entry.from.source].base)
+    .map((entry) => ({
+      name: entry.name,
+      diff: authorDiff({
+        gitDir: sources[entry.from.source].gitDir,
+        base: manifest.sources[entry.from.source].base,
+        sourcePath: entry.from.path,
+        builtDir: path.join(outRoot, "skills", entry.name),
+      }),
+    }));
+}
+
 export function build({ manifestPath, outRoot, env, writeLock }) {
   const manifest = loadManifest(manifestPath);
   const errors = validateManifest(manifest);
@@ -120,7 +134,8 @@ export function build({ manifestPath, outRoot, env, writeLock }) {
     const sources = {};
     for (const [key, def] of Object.entries(manifest.sources)) {
       if (!def.sha && usedSourcePaths([...manifest.skills, ...manifest.agents], key).length === 0) continue;
-      sources[key] = materializeSource(key, def, env, tmpBase, lock[key]);
+      const load = isReferenceOnly([...manifest.skills, ...manifest.agents], key) ? referenceSource : materializeSource;
+      sources[key] = load(key, def, env, tmpBase, lock[key]);
     }
     const skills = resolveEntries(manifest.skills);
     const agents = resolveEntries(manifest.agents);
@@ -136,7 +151,7 @@ export function build({ manifestPath, outRoot, env, writeLock }) {
       fs.writeFileSync(full, text);
     }
     const allNames = new Set();
-    for (const source of Object.values(sources)) for (const name of findSkillDirNames(source.tree)) allNames.add(name);
+    for (const source of Object.values(sources).filter((s) => s.tree)) for (const name of findSkillDirNames(source.tree)) allNames.add(name);
     const shipped = new Set(skills.map((s) => s.name));
     const { changes, assembled } = collectChanges(manifest, [...skills, ...agents], sources);
     const report = formatReport({
@@ -145,6 +160,7 @@ export function build({ manifestPath, outRoot, env, writeLock }) {
       changes,
       unshipped: scanUnshipped(files.filter((f) => f.path.startsWith("skills/")), allNames, shipped),
       assembled,
+      authorDiffs: collectAuthorDiffs(manifest, skills, sources, outRoot),
     });
     fs.writeFileSync(path.join(outRoot, "build-report.md"), report);
     const pins = Object.fromEntries(Object.entries(manifest.sources).filter(([, def]) => def.sha).map(([key, def]) => [key, def.sha]));

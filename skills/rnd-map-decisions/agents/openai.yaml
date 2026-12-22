@@ -1,0 +1,5 @@
+interface:
+  display_name: "Map Decisions"
+  short_description: "Map a large topic as linked decisions"
+policy:
+  allow_implicit_invocation: false

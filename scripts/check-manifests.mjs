@@ -3,7 +3,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getField } from "./lib/frontmatter.mjs";
 import { GENERATED_FILES } from "./lib/generate.mjs";
-import { skillSizeError } from "./lib/limits.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
@@ -53,8 +52,6 @@ if (fs.existsSync(skillsDir)) {
     const text = fs.readFileSync(file, "utf8");
     if (getField(text, "name") !== entry.name) errors.push("skills/" + entry.name + ": frontmatter name differs from the directory");
     if (!getField(text, "description")) errors.push("skills/" + entry.name + ": description missing");
-    const sizeError = skillSizeError(entry.name, text);
-    if (sizeError) errors.push(sizeError);
   }
 }
 

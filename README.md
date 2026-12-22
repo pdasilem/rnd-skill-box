@@ -1,40 +1,62 @@
 # rnd-skill-box
 
-R&D skills for coding agents (plugin `rndsb`): from a question to an evidence-backed decision, which may be to change nothing. Building the chosen option is the job of [sdlc-skill-box](https://github.com/pdasilem/sdlc-skill-box), which this pack expects to be installed.
+R&D skills for coding agents (plugin `rndsb`): from a topic or a question to a checked decision, which may be to change nothing. The pack works on its own. It decides and proves; building the chosen thing starts from its record, in whatever process you use.
 
 ## Flows
 
-Start with `/rndsb:rnd-flow`: it picks the flow and agrees the depth (quick, deep or unlimited) with an estimate of the spend.
+Start with `/rndsb:rnd-flow`, or start a flow directly.
 
-| Flow | Use for |
-|---|---|
-| `flow-rnd-discover` | a topic without ideas, or with only the obvious ones |
-| `flow-rnd-hypothesis` | an idea or a question with an uncertain answer |
-| `flow-rnd-compare` | a clear goal and no developed solution |
-| `flow-rnd-scout` | a job that something existing may already do |
-| `flow-rnd-evolve` | another project or article to learn from |
-| `flow-rnd-select` | known options and no choice |
-| `flow-rnd-experiment` | a measured number to improve |
-| `flow-rnd-revisit` | expired or outdated evidence and decisions |
+| You have | Flow | You get |
+|---|---|---|
+| a topic, small or large | `flow-rnd-discover` | a developed idea, or an approved scheme for a large topic |
+| one idea or question | `flow-rnd-hypothesis` | confirmed, refuted or undecided |
+| a goal and no solution | `flow-rnd-compare` | one developed solution, or undecided |
+| a job someone may have solved | `flow-rnd-scout` | adopt, adapt, combine, build, defer or nothing |
+| another project, product or paper | `flow-rnd-evolve` | take, adapt, already have or reject, per finding |
+| known options | `flow-rnd-select` | the choice, or an honest tie |
+| something that works, and it is unknown which change helps | `flow-rnd-experiment` | the best measured variant, or proof of no gain |
+| a decision that is due, doubted or touched by a change | `flow-rnd-revisit` | each decision confirmed, refreshed, downgraded, accepted with risk or reopened |
 
 ## Skills
 
 | Skill | Does |
 |---|---|
-| `frame-problem` | bounds the problem: terms, constraints, scope, acceptance |
-| `generate-ideas` | builds a wide pool of ideas through six lenses and cuts it with a fresh critic |
-| `propose-hypotheses` | turns the pool into competing hypotheses with refutable claims |
-| `check-logic` | drops hypotheses that fail before any evidence is paid for |
-| `gather-evidence` | tests claims, cheapest refuting check first |
-| `decide-on-evidence` | compares, recommends, records the user's choice |
-| `knowledge-store` | the record format, scoring and expiry, in an Atlas vault or `docs/rnd` |
+| `rnd-flow` | picks the flow and holds the run rules |
+| `rnd-interview` | questions a plan or decision until nothing is assumed silently |
+| `rnd-clarify-goal` | finds out what is really wanted |
+| `rnd-agree-terms` | agrees the words and keeps the glossary |
+| `rnd-frame-problem` | states the problem, constraints and acceptance |
+| `rnd-generate-ideas` | generates grounded ideas and criticises every one |
+| `rnd-develop-idea` | develops one idea in a dialogue |
+| `rnd-map-decisions` | breaks a large topic into linked decisions with options and their price |
+| `rnd-propose-hypotheses` | turns an idea into a claim that can fail |
+| `rnd-check-logic` | disproves by reasoning before anything is spent |
+| `rnd-search-sources` | finds facts with a primary source per claim |
+| `rnd-find-existing` | compares ready solutions with building |
+| `rnd-judge-proposal` | gives an independent verdict on a proposal |
+| `rnd-study-project` | reads the mechanisms of another project |
+| `rnd-read-paper` | reads a paper and asks whether it holds here |
+| `rnd-develop-rivals` | has independent authors develop competing solutions |
+| `rnd-compare-options` | compares known options by fixed criteria |
+| `rnd-plan-checks` | orders the checks, the deciding one first |
+| `rnd-reference-answers` | builds confirmed right answers |
+| `rnd-trial-run` | shows a few real results before a long or paid run |
+| `rnd-run-experiments` | runs the measured loop with a log |
+| `rnd-audit-result` | audits a result before it is accepted |
+| `rnd-weigh-evidence` | says what the evidence allows to conclude |
+| `rnd-check-whole` | checks all decisions together |
+| `rnd-record-decision` | records a decision and later whether it worked |
+| `rnd-knowledge-store` | rules of the records |
+| `rnd-resume-research` | saves and restores the state of a research |
 
-All skills are started by the user, so they take no context until called.
+Agents: `rnd-worker` checks and runs approved trials, `rnd-author` develops ideas and competing solutions.
+
+Records are notes in the folder `docs/rnd` of an Atlas vault when the project names one, and Markdown files in `docs/rnd` of the project otherwise.
 
 ## Build
 
-Edit `src/`, then run `npm run build`, `npm test` and `npm run check`. A `SKILL.md` is at most 6144 bytes. `RNDSB_SRC_FPF`, `RNDSB_SRC_CE`, `RNDSB_SRC_CITYPAUL` and `RNDSB_SRC_PAPERS` point the build at local clones of the sources.
+Edit `src/`, then run `npm run build`, `npm test` and `npm run check`. Updating the sources is described in [UPDATING.md](UPDATING.md).
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Sources of the method are in [NOTICE](NOTICE).
+MIT, see [LICENSE](LICENSE). Sources and their licenses are in [NOTICE](NOTICE).

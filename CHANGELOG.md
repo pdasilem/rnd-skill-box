@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 - unreleased
+
+- The pack works without any other pack.
+- `flow-rnd-discover` leads a large topic to an approved scheme through a decision map.
+- `flow-rnd-hypothesis` checks one idea against other explanations, not against other solutions.
+- Skills taken from their authors with a short list of edits: `rnd-interview`, `rnd-clarify-goal`, `rnd-agree-terms`, `rnd-generate-ideas`, `rnd-develop-idea`, `rnd-map-decisions`, `rnd-find-existing`, `rnd-judge-proposal`, `rnd-read-paper`, `rnd-develop-rivals`, `rnd-run-experiments`.
+- New skills: `rnd-search-sources`, `rnd-study-project`, `rnd-compare-options`, `rnd-plan-checks`, `rnd-reference-answers`, `rnd-trial-run`, `rnd-audit-result`, `rnd-check-whole`, `rnd-resume-research`.
+- Renamed: `frame-problem` to `rnd-frame-problem`, `propose-hypotheses` to `rnd-propose-hypotheses`, `check-logic` to `rnd-check-logic`, `gather-evidence` to `rnd-weigh-evidence`, `decide-on-evidence` to `rnd-record-decision`, `knowledge-store` to `rnd-knowledge-store`, `generate-ideas` to `rnd-generate-ideas`.
+- A topic holds several live decisions. Evidence strength is stated in words. No long or paid run starts without an approved trial.
+- The build report lists the differences between a shipped skill and its author's text. The size limit per skill is removed.
+
 ## 0.1.0 - unreleased
 
 - Core of the method: `knowledge-store`, `frame-problem`, `generate-ideas`, `propose-hypotheses`, `check-logic`, `gather-evidence`, `decide-on-evidence`.

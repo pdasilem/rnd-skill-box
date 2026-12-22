@@ -32,15 +32,9 @@ They hold in every `flow-rnd-*`.
 
 ## Size
 
-A small question stays small. It is small when it has one claim, is easy to undo and can be answered by reading or by one short free check. Then:
+A single claim that is easy to undo and can be answered by reading or by one short free check goes by [SMALL.md](SMALL.md).
 
-- one record holds everything: the user's words, the decision, the claim with its threshold, the check and the verdict;
-- the frame is two or three lines, and the first stop covers the frame, the threshold and the check;
-- logic, claims and evidence are checked in the main session, without subagents, cards, an audit or a state record;
-- the depth is quick, without asking;
-- read only the `SKILL.md` of a step, and a reference file only when the step cannot be done without it.
-
-When the question turns out not to be small, say so and go on by the full steps. A decision map is used only for several linked decisions.
+Small work in the other flows stays small: a few lines for the frame, the main session instead of subagents where one look answers it, the quick depth without asking, one record. A decision map is used only for several linked decisions.
 
 The user picks the depth. When the request does not name it, show the row that fits the flow with the estimate and ask together with the first stop. Never lower a chosen depth silently: when a run falls short, say what was left out.
 

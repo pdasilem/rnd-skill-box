@@ -9,6 +9,7 @@
 - New skills: `rnd-search-sources`, `rnd-study-project`, `rnd-compare-options`, `rnd-plan-checks`, `rnd-reference-answers`, `rnd-trial-run`, `rnd-audit-result`, `rnd-check-whole`, `rnd-resume-research`.
 - Renamed: `frame-problem` to `rnd-frame-problem`, `propose-hypotheses` to `rnd-propose-hypotheses`, `check-logic` to `rnd-check-logic`, `gather-evidence` to `rnd-weigh-evidence`, `decide-on-evidence` to `rnd-record-decision`, `knowledge-store` to `rnd-knowledge-store`, `generate-ideas` to `rnd-generate-ideas`.
 - A topic holds several live decisions. Evidence strength is stated in words. No long or paid run starts without an approved trial.
+- A small question is answered by one short file, `rnd-flow/SMALL.md`. The selected data is compared with the words of the question before counting.
 - The build report lists the differences between a shipped skill and its author's text. The size limit per skill is removed.
 
 ## 0.1.0 - unreleased

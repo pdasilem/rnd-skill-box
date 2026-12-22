@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Use for one idea of the user or one question with an uncertain answer. A choice among solutions is `flow-rnd-select` or `flow-rnd-compare`; a past decision in doubt is `flow-rnd-revisit`.
 
+A claim that is easy to undo and can be answered by reading or by one short free check goes by `../rnd-flow/SMALL.md` instead of everything below.
+
 Run rules: `../rnd-flow/RUN-RULES.md`. Read them before the first step.
 
 ## Steps

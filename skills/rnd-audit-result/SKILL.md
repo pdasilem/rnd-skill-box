@@ -101,7 +101,7 @@ Rounds:
 | F. Kind of measurement | | | |
 | G. Measure and end result | | | |
 | H. Freshness of sources | | | |
-| I. What filters dropped | | | |
+| I. What filters dropped and let in | | | |
 | J. Thresholds, approval and the final part | | | |
 
 ## Remarks

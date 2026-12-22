@@ -98,13 +98,15 @@ H. Freshness of sources
 WARN if a newer source was not looked for. FAIL if a newer source changes an
 answer that decides.
 
-I. What filters dropped
+I. What filters dropped and let in
 1. List every filter between the original data and the measured cases.
 2. For each: how many came in, how many were dropped, by which rule?
 3. Open dropped items, the newest ones first. Was anything dropped that should
    have been kept?
-WARN if the dropped were not counted. FAIL if dropped items would change the
-result.
+4. List the kinds of cases that were let in. Does the question cover each of
+   them? Open a group that stands apart from the rest first.
+WARN if the dropped were not counted. FAIL if dropped items, or cases the
+question does not cover, would change the result.
 
 J. Thresholds, approval and the final part
 1. Were the thresholds written before the results? Compare the dates.

@@ -48,7 +48,7 @@ For each claim go down this ladder and stop at the first step that can settle it
 5. A build or a long run.
 6. A paid run.
 
-Before relying on existing data check where it came from, for which period, what is missing from it and what filtered it.
+Before relying on existing data check where it came from, for which period, what is missing from it and what filtered it. Then compare the selection with the words of the question: list the kinds of cases that got in, with their numbers, and take out the kinds the question does not cover.
 
 ## Step 5: choose the kinds of checks
 
@@ -76,7 +76,7 @@ Read [references/design-checks.md](references/design-checks.md) and write one ca
 - Claim tested: <link>
 - Risk it comes from:
 - Decision it can change: <if it passes, we do ...; if it fails, we do ...>
-- Data and cases: <where from, how many, which part is kept aside>
+- Data and cases: <where from, how many, what the filter lets in and leaves out and why it matches the question, which part is kept aside>
 - Reference answers: <link, or why none are needed>
 - Compared: <baseline, variants, doing nothing>
 - Measure: <the deciding one first, then the others; how it is tied to the end result the user needs>

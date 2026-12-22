@@ -8,8 +8,9 @@ disable-model-invocation: true
 
 1. An unfinished research on this topic: continue it with `rnd-resume-research` instead of starting anew.
 2. Read the question. When it is unclear what the user wants to end up with, run `rnd-clarify-goal` first.
-3. Pick one flow below and say which and why in one line. When two fit, ask.
-4. Run the flow by reading `../<name>/SKILL.md`, with the rules of [RUN-RULES.md](RUN-RULES.md).
+3. One claim that is easy to undo and can be answered by reading or by one short free check: follow [SMALL.md](SMALL.md) and read nothing else of the pack.
+4. Otherwise pick one flow below and say which and why in one line. When two fit, ask.
+5. Run the flow by reading `../<name>/SKILL.md`, with the rules of [RUN-RULES.md](RUN-RULES.md).
 
 | The user has | Flow | Ends with |
 |---|---|---|

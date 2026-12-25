@@ -25,9 +25,9 @@ They hold in every `flow-rnd-*`.
 
 ## Long and paid runs
 
-- No long or paid run before the user approved the question, the output format, the model, the method, the spending limit and the stop condition through `rnd-trial-run`. A changed format, measure, model or method needs a new approval.
+- No long or paid run before the user approved the question, the output format, the model, the method and the estimated time and cost through `rnd-trial-run`. A changed format, measure, model or method needs a new approval.
 - Before the first subagent, state the number of subagents and the token estimate, and say what the estimate rests on.
-- Count the actual spend in the record. Reaching the limit stops the run.
+- The estimate is not a limit. A started run goes on to its answer, whatever it spends. The actual spend is reported after it.
 - A new dependency, a long build or running outside code needs its own approval.
 
 ## Size
@@ -42,11 +42,9 @@ The user picks the depth. When the request does not name it, show the row that f
 |---|---|---|---|
 | Ideas | `rnd-generate-ideas` at its smallest run | its default run | its largest run |
 | Competing solutions | 2 authors, 1 judge | 3 authors, 1 judge | 5 authors, 2 judges |
-| Outside search | main session, 3 finalists at most | 1 worker per class of candidate | 1 worker per class, then 1 per finalist |
-| A project to study | the parts named by the user | 1 worker per area, 3 at most | 1 worker per area, then a second pass on what was missed |
+| Outside search | main session | 1 worker per class of candidate | 1 worker per class, then 1 per finalist |
+| A project to study | the parts named by the user | 1 worker per area | 1 worker per area, then a second pass on what was missed |
 | Hypotheses checked | the one that decides | every one that passed the logic check | every one, with a second worker on each surprising result |
-| Experiments | 5 | 20 | until a stop rule |
-
 ## Moving to another flow
 
 The agent offers the next flow, the user confirms it, and the next flow gets a link to the record. The end of a flow never starts the next one by itself.

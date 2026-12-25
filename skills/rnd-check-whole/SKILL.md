@@ -89,7 +89,7 @@ examination, and list what you read.
 
 Compare each finding with the text of the records and class it: the task was unclear; valid and needs a change; valid and accepted as a limit, by the user; not a problem, with the evidence.
 
-A round is one checker and the handling of its findings. Start another round with a new checker only after something changed, at most three rounds. What is still open after the third goes to the user.
+A round is one checker and the handling of its findings. Start another round with a new checker only after something changed. What stays open goes to the user.
 
 ## Step 6: findings that need a decision
 

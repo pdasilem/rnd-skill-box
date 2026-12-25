@@ -27,7 +27,6 @@ Check, read-only, every claim the next step depends on:
 - decisions named as the user's are `accepted` in their own records;
 - the files, commits, branches, worktrees and data are there, and have not changed since the state was saved;
 - runs named as running or finished are so, and their output is in its place;
-- the approved limit and the spend agree with the log;
 - nothing newer than the state exists in the topic: a later record, a later commit, a decision whose date or event has come;
 - the evidence the next step rests on has no review condition that came true.
 

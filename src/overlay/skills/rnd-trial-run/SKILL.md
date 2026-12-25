@@ -14,7 +14,7 @@ No long or paid run starts before the user has seen real results of a small one 
 - the **output format**, as an example of one real result, not as a description;
 - the model or tool with its exact version, the method and the settings;
 - the data, the number of cases and the reference answers with their status;
-- the expected time and cost, the spending limit and the stop condition.
+- the expected time and cost.
 
 What is missing is found out or asked now. When the output format was never agreed with the user, say so first.
 
@@ -76,8 +76,7 @@ Start the full run?
 - model: <name and version>
 - method: <...>
 - cases: <number, which>
-- spending limit: <money, requests or time>
-- stops when: <condition>
+- expected time and cost: <estimate, not a limit>
 ```
 
 - A yes is a clear answer to this question. Silence, an answer to another question, praise of the results, approval of the plan or a yes to an earlier version is not a yes.
@@ -90,11 +89,9 @@ Write the approval in the user's words with its date and every item above: on th
 ## Step 6: during the full run
 
 - Start only what was approved.
-- Compare the first results with the trial: format, time, cost, failures. When any of them differs, stop the run and show it.
-- Count the actual spend in the record as it goes. Reaching the limit stops the run.
+- Compare the first results with the trial. When the format or the failures differ, stop the run and show it. When only time or cost differ, tell the user and go on.
+- The run goes on to its answer, whatever it spends. Report the actual spend after it.
 - Save results as they come, in a form that lets a stopped run go on without paying twice.
-- When the stop condition is met, stop. More of the same needs a new yes.
-
 ## When the question is how it looks or feels
 
 There may be no full run behind the question: how should it look, how does it behave in the hands.
@@ -112,8 +109,8 @@ There may be no full run behind the question: how should it look, how does it be
 | output format, measure, model, method | a new trial and a new yes |
 | prompt or settings that can change the result | a new trial and a new yes |
 | the data or the kind of cases | a new trial on cases of the new kind and a new yes |
-| only more cases, a higher limit or a later stop | a new yes with a new projection |
-| fewer cases or a lower limit | tell the user; go on |
+| only more cases | a new yes with a new projection |
+| fewer cases | tell the user; go on |
 
 An approval covers one run. It does not pass to the next one.
 
@@ -123,4 +120,4 @@ An approval covers one run. It does not pass to the next one.
 - [ ] The raw outputs were shown in the chat in the format of the full run
 - [ ] Format, model, method, time and cost are measured and projected
 - [ ] What the trial could not show is named
-- [ ] The user's yes names the question, format, model, method, spending limit and stop condition, and is in the record
+- [ ] The user's yes names the question, format, model, method and expected cost, and is in the record

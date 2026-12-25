@@ -7,8 +7,6 @@ description: "Plan the checks of open claims: existing data first, the check tha
 
 Turn open claims into a short ordered list: claim, evidence, order of runs. Plan evidence; do not claim it. The plan is the record `<topic>-checks`, written by the rules of `rnd-knowledge-store`.
 
-Limits: at most 2 main claims, at most 5 checks that must run, at most 3 kinds of things to compare against, 3 repeats when results vary by chance and the budget allows. Go beyond them only when the claims cannot be separated, and say so.
-
 ## Step 1: load the context
 
 Read the frame, the hypotheses or options, the earlier evidence, the refuted ones and the state of the topic. Extract the problem, the decision that waits, the limits on data, cost and time, and the doubts already raised. When there are no records, take the same from the user's words.

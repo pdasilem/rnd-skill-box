@@ -111,7 +111,7 @@ question does not cover, would change the result.
 J. Thresholds, approval and the final part
 1. Were the thresholds written before the results? Compare the dates.
 2. Were they changed afterwards, and is that said?
-3. Does the run match what was approved: format, model, method, cases, limit?
+3. Does the run match what was approved: format, model, method, cases?
 4. Was the final part used before the final check, or for choosing? A holdout
    that the loop itself uses to confirm a change is not the final part.
 5. Were losing variants and failed runs left out of the report?

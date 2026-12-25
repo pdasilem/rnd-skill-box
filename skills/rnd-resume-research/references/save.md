@@ -55,7 +55,7 @@ Place: <folder or repository; branch and commit when there is one; worktree when
 
 ## Runs and spend
 
-- <run> - <finished, running or stopped> - <where its output is> - <what it cost, and what is left of the approved limit>
+- <run> - <finished, running or stopped> - <where its output is> - <what it cost>
 
 ## Fragile
 

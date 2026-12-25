@@ -46,7 +46,7 @@ Do not run or modify the code.
 Cover: entry; flow, with the file and the symbol at each step; boundaries;
 failure paths that matter to the question; gaps, said explicitly.
 
-Return at most 120 lines with file:line pointers. Begin with three to five
+Return file:line pointers. Begin with three to five
 lines that name the entry, the boundaries and the open gaps.
 ```
 

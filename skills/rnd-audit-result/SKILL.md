@@ -16,7 +16,7 @@ Audit:
 - [ ] Step 1: paths and the question collected, nothing explained
 - [ ] Step 2: fresh checker started with the exact task
 - [ ] Step 3: every remark compared with the files and classed
-- [ ] Step 4: stopped by a stop condition, at most 3 rounds
+- [ ] Step 4: stopped by a stop condition
 - [ ] Step 5: report recorded and shown
 ```
 
@@ -70,10 +70,9 @@ A round is one checker and the handling of its remarks. Start the next round wit
 Stop when:
 
 - the next round returns only trivial or already considered remarks, or
-- 3 rounds are done, or
 - the user says to stop.
 
-After 3 rounds with serious remarks still open, stop and show them to the user. Do not start a fourth round. When 3 rounds are not enough for a subject that is too large, go back to step 1 and split it.
+When the subject is too large for one checker, go back to step 1 and split it.
 
 When two or more rounds gave serious remarks and none of them was classed as valid, the audit only confirms what was already believed. Stop and show this to the user.
 

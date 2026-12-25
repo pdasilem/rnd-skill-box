@@ -118,8 +118,6 @@ Then these sections, leaving out any with nothing of substance:
 
 Shape it by the purpose: for a decision, what would change the choice, versions, limits and risks; for ideas, breadth, prior art, analogies and gaps.
 
-Length: about 500 tokens for a thin topic, about 1000 for a usual one, at most 1500. Tighten the wording; do not drop findings.
-
 When the signal is thin, return: "Research value: low. The outside signal on <topic> is thin after a phased search; rely on the project's own sources."
 
 ## Record

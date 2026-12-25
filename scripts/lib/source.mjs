@@ -82,12 +82,12 @@ function diffTrees(cwd, from, to) {
   }
 }
 
-export function authorDiff({ gitDir, base, sourcePath, builtDir }) {
+export function authorDiff({ gitDir, base, parts, builtPath }) {
   const work = fs.mkdtempSync(path.join(process.env.RNDSB_TMP ?? os.tmpdir(), "rndsb-author-"));
   try {
-    const tree = unpack(gitDir, base, work, [sourcePath]);
-    fs.renameSync(path.join(tree, sourcePath), path.join(work, "author"));
-    fs.cpSync(builtDir, path.join(work, "pack"), { recursive: true });
+    const tree = unpack(gitDir, base, work, parts.map((part) => part.path));
+    for (const part of parts) fs.cpSync(path.join(tree, part.path), path.join(work, "author", part.to), { recursive: true });
+    fs.cpSync(builtPath, path.join(work, "pack"), { recursive: true });
     return diffTrees(work, "author", "pack").trim();
   } finally {
     fs.rmSync(work, { recursive: true, force: true });

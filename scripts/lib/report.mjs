@@ -1,33 +1,36 @@
-export function formatReport({ version, sources, changes, unshipped, assembled, authorDiffs }) {
-  const out = ["# Build report", "", "Pack version: " + version, ""];
-  out.push("## Sources", "");
-  for (const s of sources) out.push("- " + s.key + ": " + s.sha + " (previous build: " + (s.previousSha ?? "none") + ")");
-  out.push("", "## (a) Upstream changes in files used by the pack", "");
+export function formatReport({ version, sources, changes, unshipped, assembled, authorDiffs, own }) {
+  const out = ["# Отчёт о сборке", "", "Версия набора: " + version, ""];
+  out.push("## Источники", "");
+  for (const s of sources) out.push("- " + s.key + ": " + s.sha + " (прошлая сборка: " + (s.previousSha ?? "нет") + ")");
+  out.push("", "## Что изменилось в источниках", "");
   for (const c of changes) {
     out.push("### " + c.key, "");
-    if (c.state === "unchanged") out.push("No changes since the previous build.");
-    else if (c.state === "no-previous") out.push("No previous build recorded in src/manifest.lock.json.");
-    else if (c.state === "unavailable") out.push("The previous commit is not available in the source, diff skipped.");
-    else if (c.stat === "") out.push("The commits differ but none of the used files changed.");
+    if (c.state === "unchanged") out.push("С прошлой сборки изменений нет.");
+    else if (c.state === "no-previous") out.push("Прошлой сборки этого источника нет.");
+    else if (c.state === "unavailable") out.push("Прошлый коммит в источнике недоступен, сравнения нет.");
+    else if (c.stat === "") out.push("Коммит другой, но нужные набору файлы не изменились.");
     else out.push("```", c.stat, "```");
     out.push("");
   }
-  out.push("## (b) References to skills the pack does not ship", "");
-  if (unshipped.size === 0) out.push("None.");
+  out.push("## Ссылки на скиллы, которых в наборе нет", "");
+  if (unshipped.size === 0) out.push("Нет.");
   for (const [name, where] of [...unshipped].sort(([a], [b]) => a.localeCompare(b))) {
     out.push("- `" + name + "`: " + where.join(", "));
   }
-  out.push("", "## (c) Assembled skills whose sources changed", "");
-  if (assembled.length === 0) out.push("None.");
+  out.push("", "## Собранные скиллы, у которых изменились источники", "");
+  if (assembled.length === 0) out.push("Нет.");
   for (const a of assembled) {
     out.push("### " + a.name, "");
     out.push("```", a.stat, "```", "");
   }
-  out.push("", "## (d) Differences between the shipped skills and their author's text", "");
-  if (authorDiffs.length === 0) out.push("None.");
+  out.push("", "## Написано Claude целиком", "");
+  if (own.length === 0) out.push("Нет.");
+  for (const name of own) out.push("- " + name);
+  out.push("", "## Отличия от текста автора", "", "Минус: строка автора. Плюс: строка набора.", "");
+  if (authorDiffs.length === 0) out.push("Нет.");
   for (const a of authorDiffs) {
     out.push("### " + a.name, "");
-    if (a.diff === "") out.push("No differences.", "");
+    if (a.diff === "") out.push("Отличий нет.", "");
     else out.push("`````diff", a.diff, "`````", "");
   }
   return out.join("\n") + "\n";

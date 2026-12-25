@@ -20,6 +20,17 @@ test("rejects an entry with an unknown source and one with both shapes", () => {
   assert.ok(errors.some((e) => e.includes("exactly one of from and overlay")));
 });
 
+test("rejects an include without a place or with an unknown source", () => {
+  const manifest = base();
+  manifest.skills.push({ name: "a", overlay: true, include: [{ source: "nope", path: "x", to: "y" }, { overlay: "shared/X.md" }] });
+  assert.equal(validateManifest(manifest).filter((e) => e.includes("bad include entry")).length, 2);
+});
+
+test("used paths cover the included parts", () => {
+  const entries = [{ name: "a", from: { source: "pocock", path: "s/a" }, include: [{ source: "pocock", path: "t", to: "t" }, { overlay: "shared/X.md", to: "X.md" }] }];
+  assert.deepEqual(usedSourcePaths(entries, "pocock"), ["s/a", "t"]);
+});
+
 test("an overlay entry wins over a source entry of the same name", () => {
   const entries = resolveEntries([
     { name: "tdd", from: { source: "pocock", path: "skills/tdd" } },

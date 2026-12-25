@@ -33,6 +33,9 @@ function copySkills(entries, sources, overlayRoot, outRoot) {
       : sourcePath(sources, entry.from);
     if (!fs.existsSync(from)) throw new Error("skill " + entry.name + ": " + from + " does not exist");
     copyResolved(from, dest);
+    for (const part of entry.include ?? []) {
+      copyResolved(part.overlay ? path.join(overlayRoot, part.overlay) : sourcePath(sources, part), path.join(dest, part.to));
+    }
     const skillFile = path.join(dest, "SKILL.md");
     if (!fs.existsSync(skillFile)) throw new Error("skill " + entry.name + " has no SKILL.md");
     fs.writeFileSync(skillFile, setName(fs.readFileSync(skillFile, "utf8"), entry.name));
@@ -108,16 +111,19 @@ function collectChanges(manifest, entries, sources) {
   return { changes, assembled };
 }
 
-function collectAuthorDiffs(manifest, skills, sources, outRoot) {
-  return skills
+function collectAuthorDiffs(manifest, entries, sources, builtPath) {
+  return entries
     .filter((entry) => entry.from && manifest.sources[entry.from.source].base)
     .map((entry) => ({
       name: entry.name,
       diff: authorDiff({
         gitDir: sources[entry.from.source].gitDir,
         base: manifest.sources[entry.from.source].base,
-        sourcePath: entry.from.path,
-        builtDir: path.join(outRoot, "skills", entry.name),
+        parts: [
+          { path: entry.from.path, to: "" },
+          ...(entry.include ?? []).filter((part) => part.source === entry.from.source),
+        ],
+        builtPath: builtPath(entry),
       }),
     }));
 }
@@ -152,7 +158,7 @@ export function build({ manifestPath, outRoot, env, writeLock }) {
     }
     const allNames = new Set();
     for (const source of Object.values(sources).filter((s) => s.tree)) for (const name of findSkillDirNames(source.tree)) allNames.add(name);
-    const shipped = new Set(skills.map((s) => s.name));
+    const shipped = new Set(skills.flatMap((s) => (s.from ? [s.name, path.basename(s.from.path)] : [s.name])));
     const { changes, assembled } = collectChanges(manifest, [...skills, ...agents], sources);
     const report = formatReport({
       version: manifest.version,
@@ -160,7 +166,15 @@ export function build({ manifestPath, outRoot, env, writeLock }) {
       changes,
       unshipped: scanUnshipped(files.filter((f) => f.path.startsWith("skills/")), allNames, shipped),
       assembled,
-      authorDiffs: collectAuthorDiffs(manifest, skills, sources, outRoot),
+      authorDiffs: [
+        ...collectAuthorDiffs(manifest, skills, sources, (entry) => path.join(outRoot, "skills", entry.name)),
+        ...collectAuthorDiffs(manifest, agents, sources, (entry) => path.join(outRoot, "agents", entry.name + ".md")),
+      ],
+      own: [
+        ...skills.filter((entry) => entry.overlay).map((entry) => "skills/" + entry.name),
+        ...skills.flatMap((entry) => (entry.include ?? []).filter((part) => part.overlay).map((part) => "skills/" + entry.name + "/" + part.to)),
+        ...agents.filter((entry) => entry.overlay).map((entry) => "agents/" + entry.name),
+      ],
     });
     fs.writeFileSync(path.join(outRoot, "build-report.md"), report);
     const pins = Object.fromEntries(Object.entries(manifest.sources).filter(([, def]) => def.sha).map(([key, def]) => [key, def.sha]));

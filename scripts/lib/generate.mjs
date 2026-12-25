@@ -1,6 +1,6 @@
 const REPOSITORY = "https://github.com/pdasilem/rnd-skill-box";
 const AUTHOR = { name: "pdasilem", url: "https://github.com/pdasilem" };
-const DESCRIPTION = "R&D skill box: from a question to an evidence-backed decision, with hypotheses, evidence and decisions kept as dated records.";
+const DESCRIPTION = "R&D skill box: from a question to a decision by the First Principles Framework (FPF) cycle, with hypotheses, evidence and decisions kept as records.";
 const KEYWORDS = ["rnd", "research", "skills", "hypothesis", "evidence", "decision"];
 
 export const GENERATED_FILES = [
@@ -19,7 +19,7 @@ export function generateManifests(version) {
     author: AUTHOR,
     homepage: REPOSITORY,
     repository: REPOSITORY,
-    license: "MIT",
+    license: "GPL-3.0",
     keywords: KEYWORDS,
   };
   const files = {};

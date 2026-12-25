@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.0 - unreleased
+
+- One base instead of ten sources: the FPF cycle of the plugin `fpf` 3.0.0 by NeoLab.
+- All skills and agents of 0.2.0 are removed. The eight flows and `rnd-flow` keep their names and are written anew.
+- New: `rnd-status`, `rnd-query`, `rnd-decay`, `rnd-actualize`, `rnd-reset`, the agent `rnd-fpf-agent`.
+- Records are notes with a status. Nothing is deleted.
+- The build report lists the agent and the tasks too, and names what Claude wrote.
+- The license is GPL-3.0.
+
 ## 0.2.0 - unreleased
 
 - The pack works without any other pack.

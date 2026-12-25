@@ -1,31 +1,19 @@
 ---
 name: flow-rnd-revisit
-description: "Flow that returns to past decisions that are due, doubted or touched by a change and settles what to do with each."
+description: "Checks whether a past decision still holds."
 disable-model-invocation: true
 ---
 
 # Flow: revisit
 
-Use when a date or an event has come, after a large change, or when a past decision is doubted. A new question is `flow-rnd-hypothesis`.
+Use when a past decision is in doubt, its date has come, or a large change touched it.
 
-Run rules: `../rnd-flow/RUN-RULES.md`. Read them before the first step.
+Read `../rnd-propose-hypotheses/RULES.md` and `../rnd-propose-hypotheses/STORAGE.md` first. Ask nothing in steps 2 and 3: all questions go to step 4.
 
-## Steps
+1. Find the decision with `../rnd-query/SKILL.md`. Show the user's words, the reason and what it rests on.
+2. Follow `../rnd-actualize/SKILL.md`: what changed since then.
+3. Follow `../rnd-decay/SKILL.md`: which evidence is out of date.
+4. **Stop**: show both and ask for each decision: confirm, refresh the evidence, downgrade or accept the risk until a date. On confirm write the words of the user into the decision record and move its review date.
+5. When the decision does not hold any more, start a new cycle with `../rnd-propose-hypotheses/SKILL.md`. The old decision is one of its hypotheses, set back to `L0`. After the new choice set `status: superseded` on the old record and link the new one.
 
-1. Collect through `rnd-knowledge-store`, properties first and bodies only of the hits:
-   - **due**: decisions whose event happened or whose date to look at the result has come, and records with a review condition that now holds;
-   - **changed**: records whose carrier moved: the file, the version, the page or the data they rest on;
-   - **doubted**: what the user named.
-2. Follow the links from each hit to the decisions that rest on it. Age alone does not make a record false, and what could not be checked is not wrong.
-3. For a decision that is due, look where its record says to look: did what was expected happen. Do it by part B of `rnd-record-decision` and write the answer there: worked, did not work, too early, or cannot be measured.
-4. Show one table: decision, what changed or came due, what rests on it, the answer of step 3, the proposed action and its cost. **Stop: the user picks an action per row.**
-   - **Confirm**: it still holds; write what was looked at and the next date or event.
-   - **Refresh**: check again only what became stale, with `rnd-search-sources` or `rnd-plan-checks`.
-   - **Downgrade**: the decision returns to proposed, a hypothesis under it to open, each with a date or an event to look again.
-   - **Accept with risk**: it stays, with the user's reason and the next date or event.
-   - **Reopen**: the old decision becomes the input of the flow that fits: `flow-rnd-hypothesis`, `flow-rnd-select`, `flow-rnd-compare` or `flow-rnd-scout`.
-5. New evidence is recorded by the rules of `rnd-weigh-evidence` and linked to what it replaces. When it goes against the decision, show it with the options. **Stop: the new choice.** Then `rnd-record-decision`, which supersedes only the decision it names and reopens only what rested on it.
-
-## Done
-
-Every row has the action the user picked, recorded, with its next date or event, or not checked with the reason.
+Ends with: confirmed, refreshed, downgraded or risk accepted.

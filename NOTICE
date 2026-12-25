@@ -1,27 +1,7 @@
-This pack contains, in adapted form, skills of these projects. All are under the MIT License.
+This pack is licensed under the GNU General Public License, version 3.
 
-- mattpocock/skills, https://github.com/mattpocock/skills
-  grilling, domain-modeling, wayfinder; parts of research
-- addyosmani/agent-skills, https://github.com/addyosmani/agent-skills
-  interview-me; parts of doubt-driven-development
-- EveryInc/compound-engineering-plugin, https://github.com/EveryInc/compound-engineering-plugin
-  ce-ideate, ce-brainstorm, ce-bakeoff, ce-pov, ce-optimize; parts of ce-plan, ce-explain, ce-compound, ce-handoff
-- citypaul/.dotfiles, https://github.com/citypaul/.dotfiles
-  evaluate-existing-solutions
-- 0x0f0f0f/research-engineering-skills, https://github.com/0x0f0f0f/research-engineering-skills
-  read-arxiv-paper
+It contains, in changed form, the plugin fpf 3.0.0 by Vlad Goncharov (NeoLab), GPL-3.0, from
+https://github.com/NeoLabHQ/context-engineering-kit, commit 65cedb2710201276ff0422ca2c8ba3ad4232225c.
+Changed on 25 December 2026. Every difference from the author's text is listed in build-report.md, which the build writes.
 
-Parts of skills of these projects are used in assembled skills. All are under the MIT License.
-
-- m0n0x41d/haft, https://github.com/m0n0x41d/haft
-  h-frame, h-compare, h-decide, h-verify
-- microsoft/hve-core, https://github.com/microsoft/hve-core
-  experiment-readiness
-- K-Dense-AI/scientific-agent-skills, https://github.com/K-Dense-AI/scientific-agent-skills
-  hypothesis-generation
-- wanshuiyin/Auto-claude-code-research-in-sleep, https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep
-  research-refine, experiment-plan, experiment-audit, experiment-integrity, research-wiki
-- poemswe/co-researcher, https://github.com/poemswe/co-researcher
-  hypothesis-testing
-
-Ideas of the First Principles Framework (FPF) by Anatoly Levenchuk, CC BY 4.0, https://github.com/ailev/FPF, are used in rnd-weigh-evidence (B.3, B.3.4), rnd-check-logic (B.5.2) and rnd-check-whole.
+The First Principles Framework (FPF) is by Anatoly Levenchuk, CC BY 4.0, https://github.com/ailev/FPF.

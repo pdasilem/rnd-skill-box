@@ -1,14 +1,14 @@
 {
   "name": "rndsb",
-  "version": "0.2.0",
-  "description": "R&D skill box: from a question to an evidence-backed decision, with hypotheses, evidence and decisions kept as dated records.",
+  "version": "2.0.0",
+  "description": "R&D skill box: from a question to a decision by the First Principles Framework (FPF) cycle, with hypotheses, evidence and decisions kept as records.",
   "author": {
     "name": "pdasilem",
     "url": "https://github.com/pdasilem"
   },
   "homepage": "https://github.com/pdasilem/rnd-skill-box",
   "repository": "https://github.com/pdasilem/rnd-skill-box",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "keywords": [
     "rnd",
     "research",
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "RnD Skill Box",
     "shortDescription": "Hypotheses, evidence, decisions",
-    "longDescription": "R&D skill box: from a question to an evidence-backed decision, with hypotheses, evidence and decisions kept as dated records.",
+    "longDescription": "R&D skill box: from a question to a decision by the First Principles Framework (FPF) cycle, with hypotheses, evidence and decisions kept as records.",
     "developerName": "pdasilem",
     "category": "Developer Tools",
     "capabilities": []

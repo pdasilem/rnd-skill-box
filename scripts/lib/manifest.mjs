@@ -24,6 +24,10 @@ function checkEntry(kind, entry, sources, errors) {
   for (const part of entry.assembledFrom ?? []) {
     if (!Object.hasOwn(sources, part.source) || typeof part.path !== "string") errors.push(label + ": bad assembledFrom entry");
   }
+  for (const part of entry.include ?? []) {
+    const known = part.overlay ? part.source === undefined : Object.hasOwn(sources, part.source) && typeof part.path === "string";
+    if (!known || typeof part.to !== "string" || part.to === "") errors.push(label + ": bad include entry");
+  }
   if (entry.assembledFrom && !entry.overlay) errors.push(label + ": assembledFrom needs overlay");
 }
 
@@ -70,11 +74,11 @@ export function usedSourcePaths(entries, sourceKey) {
   const paths = new Set();
   for (const entry of entries) {
     if (entry.from?.source === sourceKey) paths.add(entry.from.path);
-    for (const part of entry.assembledFrom ?? []) if (part.source === sourceKey) paths.add(part.path);
+    for (const part of [...(entry.assembledFrom ?? []), ...(entry.include ?? [])]) if (part.source === sourceKey) paths.add(part.path);
   }
   return [...paths].sort();
 }
 
 export function isReferenceOnly(entries, sourceKey) {
-  return !entries.some((entry) => entry.from?.source === sourceKey);
+  return !entries.some((entry) => entry.from?.source === sourceKey || (entry.include ?? []).some((part) => part.source === sourceKey));
 }
